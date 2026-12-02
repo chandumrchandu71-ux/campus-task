@@ -1,0 +1,8 @@
+{
+  "name": "Remix Campus Task",
+  "description": "Student Assignment \u0026 Deadline Manager for tracking college coursework, priorities, and upcoming due dates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
