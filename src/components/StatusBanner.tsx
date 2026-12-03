@@ -15,7 +15,7 @@ export default function StatusBanner({ banner, onDismiss }: StatusBannerProps) {
     <div
       role={isSuccess ? 'status' : 'alert'}
       aria-live="polite"
-      className={`mb-5 flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-opacity duration-150 ${
+      className={`mb-5 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm shadow-xs transition-opacity duration-150 ${
         isSuccess
           ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
           : 'border-red-200 bg-red-50 text-red-900'

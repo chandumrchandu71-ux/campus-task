@@ -17,6 +17,27 @@ export interface AssignmentFilterOptions {
   searchQuery: string;
   subject: string;
   status: string;
+  priority?: string;
+}
+
+export interface SubjectSummary {
+  subject: string;
+  total: number;
+  completed: number;
+  inProgress: number;
+  pending: number;
+  highPriorityOpen: number;
+  percent: number;
+}
+
+export interface DashboardInsights {
+  overdueCount: number;
+  dueThisWeekCount: number;
+  dueSoonCount: number;
+  highPriorityOpenCount: number;
+  completionRate: number;
+  activeSubjectsCount: number;
+  subjectSummaries: SubjectSummary[];
 }
 
 export function calculateAssignmentStats(assignments: Assignment[]): AssignmentStats {
@@ -80,7 +101,10 @@ export function filterAssignments(
     const matchesStatus =
       options.status === 'All' || item.status === options.status;
 
-    return matchesSearch && matchesSubject && matchesStatus;
+    const matchesPriority =
+      !options.priority || options.priority === 'All' || item.priority === options.priority;
+
+    return matchesSearch && matchesSubject && matchesStatus && matchesPriority;
   });
 }
 
@@ -190,4 +214,72 @@ export function validateAuthFields(params: {
   }
 
   return errors;
+}
+
+/**
+ * Computes rich campus dashboard metrics and per-subject progress breakdown.
+ */
+export function getDashboardInsights(
+  assignments: Assignment[],
+  referenceDate: Date = new Date()
+): DashboardInsights {
+  const stats = calculateAssignmentStats(assignments);
+  const subjects = getUniqueSubjects(assignments);
+
+  let overdueCount = 0;
+  let dueThisWeekCount = 0;
+  let dueSoonCount = 0;
+  let highPriorityOpenCount = 0;
+
+  for (const item of assignments) {
+    if (item.status === 'Completed') continue;
+
+    if (item.priority === 'High') {
+      highPriorityOpenCount += 1;
+    }
+
+    const diff = getDayDifference(item.dueDate, referenceDate);
+    if (diff < 0) {
+      overdueCount += 1;
+    } else if (diff <= 3) {
+      dueSoonCount += 1;
+      dueThisWeekCount += 1;
+    } else if (diff <= 7) {
+      dueThisWeekCount += 1;
+    }
+  }
+
+  const subjectSummaries: SubjectSummary[] = subjects.map((subject) => {
+    const items = assignments.filter((a) => a.subject === subject);
+    const completed = items.filter((a) => a.status === 'Completed').length;
+    const inProgress = items.filter((a) => a.status === 'In Progress').length;
+    const pending = items.filter((a) => a.status === 'Not Started').length;
+    const highPriorityOpen = items.filter(
+      (a) => a.status !== 'Completed' && a.priority === 'High'
+    ).length;
+    const percent = items.length > 0 ? Math.round((completed / items.length) * 100) : 0;
+
+    return {
+      subject,
+      total: items.length,
+      completed,
+      inProgress,
+      pending,
+      highPriorityOpen,
+      percent,
+    };
+  });
+
+  const completionRate =
+    stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
+
+  return {
+    overdueCount,
+    dueThisWeekCount,
+    dueSoonCount,
+    highPriorityOpenCount,
+    completionRate,
+    activeSubjectsCount: subjects.length,
+    subjectSummaries,
+  };
 }

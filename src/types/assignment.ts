@@ -44,3 +44,29 @@ export interface BannerMessage {
 }
 
 export type ActivePage = 'dashboard' | 'assignments';
+
+export interface AssignmentFilterPreset {
+  status?: string;
+  subject?: string;
+  priority?: string;
+}
+
+export interface CampusScheduleItem {
+  id: string;
+  dayLabel: string;
+  timeRange: string;
+  courseCode: string;
+  courseName: string;
+  location: string;
+  instructor: string;
+  isUpNext?: boolean;
+}
+
+export interface CampusAnnouncement {
+  id: string;
+  category: string;
+  categoryTone: 'navy' | 'teal' | 'amber';
+  postedLabel: string;
+  title: string;
+  summary: string;
+}

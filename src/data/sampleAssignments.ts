@@ -1,4 +1,8 @@
-import type { Assignment } from '../types/assignment';
+import type {
+  Assignment,
+  CampusAnnouncement,
+  CampusScheduleItem,
+} from '../types/assignment';
 
 function offsetDate(daysFromToday: number, baseDate: Date = new Date()): string {
   const date = new Date(baseDate);
@@ -82,3 +86,73 @@ export function createSampleAssignments(baseDate: Date = new Date()): Assignment
     },
   ];
 }
+
+export const CAMPUS_SCHEDULE_ITEMS: CampusScheduleItem[] = [
+  {
+    id: 'sched-1',
+    dayLabel: 'Today',
+    timeRange: '10:00 AM – 11:15 AM',
+    courseCode: 'CS 301',
+    courseName: 'Data Structures & Algorithms',
+    location: 'Science Hall 302',
+    instructor: 'Prof. Elena Vance',
+    isUpNext: true,
+  },
+  {
+    id: 'sched-2',
+    dayLabel: 'Today',
+    timeRange: '01:30 PM – 02:45 PM',
+    courseCode: 'MATH 240',
+    courseName: 'Linear Algebra',
+    location: 'Euler Building 114',
+    instructor: 'Dr. Marcus Chen',
+  },
+  {
+    id: 'sched-3',
+    dayLabel: 'Today',
+    timeRange: '03:30 PM – 04:45 PM',
+    courseCode: 'ENG 210',
+    courseName: 'Technical Communication',
+    location: 'Humanities Wing 208',
+    instructor: 'Prof. Sarah Jenkins',
+  },
+  {
+    id: 'sched-4',
+    dayLabel: 'Tomorrow',
+    timeRange: '09:00 AM – 10:15 AM',
+    courseCode: 'CS 340',
+    courseName: 'Database Systems',
+    location: 'Engineering Lab 105',
+    instructor: 'Dr. Priya Patel',
+  },
+];
+
+export const CAMPUS_ANNOUNCEMENTS: CampusAnnouncement[] = [
+  {
+    id: 'ann-1',
+    category: 'CS 301 · Data Structures',
+    categoryTone: 'navy',
+    postedLabel: '2 hours ago',
+    title: 'Lab 4 Office Hours Extended Through Friday',
+    summary:
+      'Teaching assistants will hold additional debugging sessions in Engineering Hall Room 204 from 2:00 PM to 5:00 PM ahead of the Binary Search Tree submission.',
+  },
+  {
+    id: 'ann-2',
+    category: 'Registrar Office',
+    categoryTone: 'teal',
+    postedLabel: 'Yesterday',
+    title: 'Spring 2027 Course Registration Opens Dec 10',
+    summary:
+      'Review your degree audit and resolve any advising holds before your priority registration window opens at 8:00 AM.',
+  },
+  {
+    id: 'ann-3',
+    category: 'Campus Library',
+    categoryTone: 'amber',
+    postedLabel: '2 days ago',
+    title: 'Finals Prep Extended Quiet Study Hours',
+    summary:
+      'Main Science Library floors 2 and 3 remain open until midnight with group study pods reservable via student ID.',
+  },
+];

@@ -20,6 +20,7 @@
     color: #0f172a;
     background-color: var(--color-canvas);
     -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4 {
@@ -34,4 +35,19 @@
 .font-mono-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.campus-card {
+  background-color: #ffffff;
+  border: 1px solid rgb(226 232 240 / 0.85);
+  box-shadow: 0 1px 2px rgb(15 41 74 / 0.03), 0 4px 12px -2px rgb(15 41 74 / 0.03);
+}
+
+.campus-card-interactive {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.campus-card-interactive:hover {
+  border-color: rgb(203 213 225);
+  box-shadow: 0 2px 6px rgb(15 41 74 / 0.05), 0 8px 20px -4px rgb(15 41 74 / 0.06);
 }

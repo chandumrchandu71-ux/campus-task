@@ -143,7 +143,7 @@ export default function AuthScreen({ onLogin, onRegister, onUseDemo }: AuthScree
 
         {/* Right: Login / Registration Card */}
         <section className="lg:col-span-6">
-          <div className="mx-auto w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+          <div className="campus-card mx-auto w-full max-w-md rounded-2xl p-6 sm:p-8">
             {/* Segmented Login / Register Switch */}
             <div
               role="tablist"
