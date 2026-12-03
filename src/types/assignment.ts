@@ -70,3 +70,40 @@ export interface CampusAnnouncement {
   title: string;
   summary: string;
 }
+
+export type PortfolioSectionId =
+  | 'home'
+  | 'about'
+  | 'education'
+  | 'skills'
+  | 'projects'
+  | 'resume'
+  | 'contact';
+
+export type SkillCategory = 'All' | 'Languages' | 'Frontend' | 'Backend & Data' | 'Tools';
+
+export interface SkillItem {
+  name: string;
+  category: Exclude<SkillCategory, 'All'>;
+  summary: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  overview: string;
+  highlights: string[];
+  techStack: string[];
+}
+
+export interface EducationEntry {
+  id: string;
+  program: string;
+  statusLabel: string;
+  institutionPlaceholder: string;
+  timeframePlaceholder: string;
+  description: string;
+  focusAreas: string[];
+}

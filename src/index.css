@@ -6,21 +6,27 @@
     --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-    /* CampusTask Theme Colors (easy to customize) */
-    --color-navy: #0f294a;
-    --color-navy-hover: #173a66;
-    --color-teal: #0d9488;
-    --color-teal-soft: #e6f7f5;
-    --color-amber: #d97706;
-    --color-canvas: #f6f8fb;
+    /* Portfolio Dark Theme Tokens */
+    --color-bg: #070b14;
+    --color-surface: #0e1627;
+    --color-surface-elevated: #131e33;
+    --color-accent: #2dd4bf;
+    --color-accent-blue: #38bdf8;
+    --color-border: rgba(148, 163, 184, 0.16);
   }
 
   html {
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: var(--color-canvas);
+    color: #e2e8f0;
+    background-color: var(--color-bg);
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: #e2e8f0;
   }
 
   h1, h2, h3, h4 {
@@ -37,17 +43,27 @@
   font-variant-numeric: tabular-nums;
 }
 
-.campus-card {
-  background-color: #ffffff;
-  border: 1px solid rgb(226 232 240 / 0.85);
-  box-shadow: 0 1px 2px rgb(15 41 74 / 0.03), 0 4px 12px -2px rgb(15 41 74 / 0.03);
+.portfolio-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.12), transparent 36%),
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.1), transparent 38%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
-.campus-card-interactive {
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+.dark-card {
+  background: linear-gradient(180deg, rgba(17, 25, 43, 0.92) 0%, rgba(12, 19, 34, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
 }
 
-.campus-card-interactive:hover {
-  border-color: rgb(203 213 225);
-  box-shadow: 0 2px 6px rgb(15 41 74 / 0.05), 0 8px 20px -4px rgb(15 41 74 / 0.06);
+.dark-card-interactive {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.dark-card-interactive:hover {
+  border-color: rgba(45, 212, 191, 0.42);
+  box-shadow: 0 18px 40px -14px rgba(45, 212, 191, 0.16);
+  transform: translateY(-2px);
 }
